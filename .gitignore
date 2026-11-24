@@ -1,0 +1,12 @@
+bin/
+obj/
+build/
+dist/
+.vs/
+__pycache__/
+*.user
+*.local.json
+catalogo.json
+.env
+*.pfx
+*.snk

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Bibliotecaria/Catalog.cs" Link="Catalog.cs" />
+    <Compile Include="../../src/Bibliotecaria/CatalogLocations.cs" Link="CatalogLocations.cs" />
+  </ItemGroup>
+</Project>
