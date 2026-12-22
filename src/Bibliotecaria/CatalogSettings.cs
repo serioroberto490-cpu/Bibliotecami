@@ -12,13 +12,19 @@ internal sealed class CatalogSettings : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         BackColor = Theme.Room;
         Font = Theme.Body;
-        ClientSize = new Size(510, 375);
+        ClientSize = new Size(510, 405);
 
         var layout = new TableLayoutPanel
         {
             Dock = DockStyle.Fill, ColumnCount = 1, AutoScroll = true, Padding = new Padding(16)
         };
         Controls.Add(layout);
+        var sign = Theme.Text($"Bibliotecaria {Program.Version}  ·  RS ecosystem", Theme.Small, Theme.Muted);
+        sign.AutoSize = false;
+        sign.Height = 30;
+        sign.TextAlign = ContentAlignment.MiddleCenter;
+        sign.Dock = DockStyle.Bottom;
+        Controls.Add(sign);
         layout.Controls.Add(Theme.Text("Cataloghi", Theme.Section));
         var local = AddPath("Dove salvi i tuoi libri", paths.Local);
         var buttons = Theme.Flow();

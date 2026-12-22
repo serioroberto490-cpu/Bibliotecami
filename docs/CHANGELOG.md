@@ -1,5 +1,10 @@
 # Changelog
 
+## Nei sorgenti, dopo il setup 0.2.1
+
+- Nome, versione e firma anche in Impostazioni.
+- Procedura per la portatile di prova con profilo separato e istruzioni di ripresa da un clone.
+
 ## 0.2.1
 
 - Scheda divisa in Riferimenti, Contatti e Link con tre gradazioni; indirizzi e note si vedono espandendo la voce.

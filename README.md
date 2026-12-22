@@ -1,16 +1,41 @@
 # Bibliotecaria 0.2.1
 
-Uno schedario personale per Windows: un pannello sul lato destro dello schermo, con ripiani industriali e dorsi verticali. Ogni libro raccoglie cartelle locali o di rete, contatti e link web (anche Google Maps). Il catalogo non copia né indicizza i documenti.
+Bibliotecaria è uno schedario personale per **Windows x64**. Se lavori con cartelle sparse tra PC e rete, puoi riunire percorsi, contatti e link in un libro e ritrovarli dal pannello sul lato destro dello schermo. L'app non copia né indicizza i documenti.
 
-- Cerca per titolo, categoria o etichetta, anche senza accenti; restringi lo scaffale con il menu delle categorie.
-- I libri più consultati salgono sullo scaffale; con una ricerca ha precedenza la pertinenza.
-- Copia i percorsi, apri le cartelle in Esplora file o apri un link nel browser.
-- Riporta in primo piano la finestra dall'icona vicino all'orologio. Per uscire davvero, usa **Esci** nel menu dell'icona.
+[Release su GitHub](https://github.com/serioroberto490-cpu/Bibliotecami/releases) · [Primo avvio](#installazione-e-primo-avvio) · [Guida rapida](docs/GUIDA.md) · [Changelog](docs/CHANGELOG.md)
 
-I dati sono salvati di default in `%LOCALAPPDATA%\Bibliotecaria\catalogo.json`. Da **Impostazioni** puoi vedere o cambiare il file locale, esportare una copia e aprire in sola lettura un catalogo in una cartella sincronizzata, ad esempio Google Drive. Non serve collegare un account all'app. I cataloghi non sono cifrati: condividili solo con chi è autorizzato a vederne titoli, contatti, percorsi e link.
+## Installazione e primo avvio
 
-Per avviare dai sorgenti, con l'SDK .NET 8 installato: `dotnet run --project src/Bibliotecaria`. Il setup Windows per utente è archiviato localmente in `dist/releases/v0.2.1/`; vedi le [note della versione](docs/releases/v0.2.1.md) e la [procedura di rilascio](docs/RELEASES.md).
+1. Se disponibile tra gli allegati della release, scarica `Bibliotecaria-Setup-0.2.1.exe`. Per un repository privato serve l'accesso. Il setup locale 0.2.1 non è firmato; consulta le [note della versione](docs/releases/v0.2.1.md).
+2. Se aggiorni l'app, scegli **Esci** dal menu dell'icona vicino all'orologio. Esegui il setup per il tuo utente, senza disinstallare la versione precedente. Il runtime .NET è incluso.
+3. Apri **Bibliotecaria** da Start. Con **Nuovo libro** (`Ctrl+N`) crea ad esempio “Manuali”, scegli la categoria “Officina”, inserisci l'etichetta “Istruzioni” e usa **Sfoglia…** per aggiungere una cartella. Premi **Salva libro**.
 
-[Guida rapida](docs/GUIDA.md) · [Sviluppo e verifiche](docs/SVILUPPO.md) · [Changelog](docs/CHANGELOG.md)
+## Usare lo scaffale
+
+- **Cerca** con `Ctrl+F` per titolo, categoria o etichetta, anche senza accenti. Il menu delle categorie restringe i risultati. Sullo scaffale salgono i libri più consultati; nelle ricerche conta prima la pertinenza.
+- **Apri un libro** dal dorso. In **Riferimenti** e **Link** puoi copiare o aprire cartelle, pagine web e Google Maps. Espandi il nome per leggere indirizzo e note. In **Contatti** trovi telefono ed email.
+- **Torna alla ricerca** dall'icona a schedario vicino all'orologio. Per impostazione iniziale la `X` nasconde la finestra; puoi cambiare questa preferenza dal menu dell'icona.
+
+## Dati e privacy
+
+Il catalogo locale funziona offline e senza account. Contiene anche note, recapiti, contatori e preferenza di chiusura. I documenti restano dove sono. Per aprire cartelle di rete o pagine web servono la connessione e i relativi permessi.
+
+In **Impostazioni** puoi cambiare il file locale, esportare una copia o leggere un catalogo condiviso da una cartella sincronizzata. L'esportazione non si aggiorna automaticamente. I file non sono cifrati: condividili solo con chi è autorizzato.
+
+Per un backup, esci dall'app e copia il catalogo attivo (di default `%LOCALAPPDATA%\Bibliotecaria\catalogo.json`) in una posizione sicura. Per ripristinarlo, conserva prima il file attuale, poi seleziona la copia da **Impostazioni → Dove salvi i tuoi libri**. I percorsi sono salvati separatamente in `%LOCALAPPDATA%\Bibliotecaria\impostazioni.json`.
+
+## Sviluppo
+
+Con Windows e SDK .NET 8, dalla radice del clone:
+
+```powershell
+dotnet build src/Bibliotecaria
+dotnet run --project tests/Bibliotecaria.Tests
+dotnet run --project src/Bibliotecaria
+```
+
+`src/Bibliotecaria/` contiene l'app, `tests/` le verifiche, `installer/` il setup e `tools/` gli script. Per prove con dati isolati, portatile e prerequisiti aggiuntivi consulta [Sviluppo](docs/SVILUPPO.md). Per compilare e archiviare un installer segui la [procedura di rilascio](docs/RELEASES.md).
+
+## Crediti
 
 **RS ecosystem**

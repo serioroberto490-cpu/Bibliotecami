@@ -7,6 +7,15 @@ __pycache__/
 *.user
 *.local.json
 catalogo.json
+catalogo-condiviso.json
+impostazioni.json
 .env
+.env.*
+!.env.example
 *.pfx
 *.snk
+*.p12
+*.pem
+*.key
+*.log
+*.tmp
